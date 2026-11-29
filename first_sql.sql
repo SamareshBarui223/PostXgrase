@@ -32,6 +32,26 @@ values('Ram', 56),
 ('Shyam', 45),
 ('Preti', 57);
 
+insert into students(name)
+values('Priya');
 
+update students
+set name = 'Piyush'
+where id = 2;
 
-select * from students;
+update students
+set name = 'sita', marks = 100
+where id = 3;
+
+update students 
+set marks = marks + 5
+where marks < 60;
+
+update students 
+set marks = 56
+where id = 7;
+
+delete from students
+where id = 8;
+
+select * from students order by id;
