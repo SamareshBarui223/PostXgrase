@@ -98,5 +98,12 @@ order by marks desc;
 select * from students
 order by class asc, marks desc;
 
+select name, class, marks  from students
+order by 1
+limit 5;
+
+select * from students
+limit 5 offset 5;
+
 
 select * from students order by id;
