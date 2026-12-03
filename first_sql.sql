@@ -3,11 +3,16 @@ create database SCHOOL1;
 create table students(
 id serial primary key,
 name varchar(20) not null,
-age smallint,
-email varchar(100) unique,
-enroll_date date default current_date
+class int,
+marks int check(marks between 0 and 100),
+city varchar(50),
+gender char(1) check (gender in ('M','F')),
+created_at timestamp default current_timestamp
 );
 drop table students;
+
+insert into students(name, class, marks, city, gender)
+values('Asha', 10, 88, 'Delhi', 'F');
 
 select null = 2;
 
@@ -34,7 +39,11 @@ values('Ram', 56),
 
 insert into students(name)
 values('Priya');
-
+insert into students(name, marks)
+values('Asha', 88),
+('Karan', 76),
+('Neha', 76),
+('Ravi', 65);
 update students
 set name = 'Piyush'
 where id = 2;
@@ -51,14 +60,43 @@ update students
 set marks = 56
 where id = 6;
 
-delete from students
-where marks = 96;
+delete from students;
 
 delete from students
 where id in (
 select id from students order by id limit 2
 )
 
+explain analyze
+select * from students;
+
+select * from students 
+where marks = 88;
+
+select * from students
+where marks <= 76;
+
+insert into students(name, class, marks, city, gender)
+values('Neha', 12, 95, 'Mumbai', 'F'),
+('Amit', 12, 64, 'Mumbai', 'M'),
+('Pooja', 9, 81, 'Pune', 'F'),
+('Karan', 11, 76, 'Delhi','M'),
+('Simran', 11, 90, 'Pune', 'F'),
+('Rahul', 8, 55, 'Mumbai', 'M'),
+('Sneha', 8, 68, 'Delhi', 'F'),
+('Arjun', 9, 92, 'Pune', 'M'),
+('Priya', 10, 60, 'Mumbai', 'F'),
+('Vikash', 12, 78, 'Delhi', 'M'),
+('Anjali', 11, 85, 'Mumbai', 'F');
+
+select * from students
+where not city = 'Delhi';
+
+select * from students
+order by marks desc;
+
+select * from students
+order by class asc, marks desc;
 
 
 select * from students order by id;
