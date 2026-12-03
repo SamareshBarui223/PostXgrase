@@ -49,9 +49,16 @@ where marks < 60;
 
 update students 
 set marks = 56
-where id = 7;
+where id = 6;
 
 delete from students
-where id = 8;
+where marks = 96;
+
+delete from students
+where id in (
+select id from students order by id limit 2
+)
+
+
 
 select * from students order by id;
