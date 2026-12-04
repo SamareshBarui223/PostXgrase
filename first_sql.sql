@@ -146,9 +146,47 @@ name varchar(100),
 department_id int references departments(id)
 );
 
+select * from students;
 
 
 
 insert into students(id, name, marks)
 values(1, 'A', 101);
+
+drop table students;
+
+create table students(
+id serial primary key,
+name varchar(100),
+email varchar(150) not null,
+city varchar(50),
+course varchar(50),
+created_at timestamp default current_timestamp
+);
+
+insert into students(name, email, city, course)
+values('Asha Sharma', 'asha@gmail.com', 'Delhi', 'Computer Science');
+
+insert into students(name, email, city, course)
+values('Amit Kumar', 'amit@yahoo.com', 'Mumbai', 'Information Technology'),
+('Neha Varma', 'neha123@gmail.com','Pune','Computer Science'),
+('Karan Singh','karan_sing@gmail.com','Delhi','Mechanical'),
+('Anjoli Mehta','anjali@outlook.com','Ahmedabad','Civil'),
+('Rohit Jain','rohit@gmail.com','Jaipur', 'Computer Science'),
+('Sneha Patil','sneha.patil@gmail.com','Pune','Electronics'),
+('Manish Gupta','manish@company.com','Delhi','Information Technology'),
+('Priya Malhotra','priya.m@gmail.com', 'Mumbai', 'Computer Science');
+
+select * from students
+where name like 'A%';
+
+select * from students
+where name like '%a';
+
+select * from students
+where name ilike '%a%';
+
+select * from students
+where name ilike '_a%'
+
 select * from students order by id;
