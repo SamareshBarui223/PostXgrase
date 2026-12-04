@@ -106,4 +106,49 @@ select * from students
 limit 5 offset 5;
 
 
+drop table students;
+
+create table students(
+id serial primary key,
+name varchar(100) not null,
+marks int,
+created_at timestamp default current_timestamp
+);
+
+insert into students(id,name, marks)
+values(1,'Piyush', 23);
+
+drop table students;
+
+create table users(
+id serial primary key,
+email varchar(100) unique not null
+);
+
+insert into users(id, email)
+values(2,'p@g');
+
+create table students(
+id serial primary key,
+name varchar(100) not null,
+marks int check (marks between 0 and 100),
+created_at timestamp default current_timestamp
+);
+
+create table departments(
+id serial primary key,
+name varchar(50)
+);
+
+create table employees(
+id serial primary key,
+name varchar(100),
+department_id int references departments(id)
+);
+
+
+
+
+insert into students(id, name, marks)
+values(1, 'A', 101);
 select * from students order by id;
