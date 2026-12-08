@@ -200,8 +200,133 @@ order by id
 limit 5 offset 5;
 
 select * from users
+order by id
+limit 5;
+
+select * from users
+where id > 5
+order by id
+limit 5;
+
+select * from users
+where id > 10-5
+order by id desc
+limit 5;
+drop table students;
+
+create table students(
+id serial primary key,
+name varchar(15),
+marks int,
+city varchar(50)
+);
+
+insert into students(name, marks, city)
+values('Aarav', 85, 'Delhi'),
+('Diya', 92, 'Mumbai'),
+('Rohan', 76, 'Delhi'),
+('Isha', 89, 'Pune'),
+('kabir', null, 'Mumbai');
+
+select count(marks) from students
+
+select sum(marks) from students;
+
+select avg(marks) from students;
+select min(marks) from students;
+
+select max(marks) from students;
+
+
+select city , avg(marks)
+from students 
+group by city
+
+
+select city, avg(marks)
+from students
+group by city
+having avg(marks) > 85;
+
+create table sales(
+order_id int,
+customer_name varchar(50),
+city varchar(50),
+product varchar(50),
+quantity int,
+price int
+);
+
+insert into sales
+values(1, 'Amit', 'Delhi', 'Laptop', 1, 50000),
+(2, 'Amit', 'Delhi', 'Mouse', 2, 500),
+(3, 'Rahul', 'Mumbai', 'Laptop', 1, 52000),
+(4, 'Rahul', 'Mumbai', 'Keyboard', 1, 1500),
+(5, 'Neha', 'Delhi', 'Laptop', 1, 51000),
+(6, 'Neha', 'Delhi', 'Mouse', 1, 500),
+(7, 'Amit', 'Delhi', 'Keyboard', 1, 1500),
+(8, 'Rahul', 'Mumbai', 'Mouse', 3, 500);
+
+select city, count(*)
+from sales
+group by city;
+
+
+select city, sum(quantity*price) as total_sales
+from sales
+group by city;
+
+select customer_name, city, sum(quantity) as total_qty
+from sales
+group by customer_name, city;
+
+select customer_name, sum(quantity)
+from sales 
+where city= 'Delhi'
+group by customer_name;
+
+
+select city, sum(quantity * price) as total_sales
+from sales
+group by city
+having sum(quantity * price) >= 100000
+
+create table customers(
+customer_id int,
+customer_name varchar(50),
+city varchar(50)
+);
+
+insert into customers values
+(1, 'Amit', 'Delhi'),
+(2, 'Rahul', 'Mumbai'),
+(3, 'Neha', 'Delhi'),
+(4, 'Karan', 'Pune');
+
+create table orders(
+order_id int,
+customer_id int,
+product varchar(50),
+amount int
+);
+
+insert into orders values
+(101, 1, 'laptop', 50000),
+(102, 1, 'Mouse', 1000),
+(103, 2, 'Laptop', 52000),
+(104, 3, 'Keyboard', 1500),
+(105, 5, 'Monitor', 12000);
+
+select c.customer_name, o.product, o.amount from customers c
+inner join orders o 
+on c.customer_id = o.customer_id
 
 
 
+select * from customers;
+select * from orders;
 
+
+
+select * from sales;
 select * from students order by id;
