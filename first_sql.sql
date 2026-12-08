@@ -189,4 +189,19 @@ where name ilike '%a%';
 select * from students
 where name ilike '_a%'
 
+select * from students
+where name ~'^A';
+
+select * from students
+where name ~* 'a$'
+
+select * from users
+order by id
+limit 5 offset 5;
+
+select * from users
+
+
+
+
 select * from students order by id;
