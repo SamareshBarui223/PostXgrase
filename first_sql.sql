@@ -327,6 +327,24 @@ select * from customers;
 select * from orders;
 
 
+create table employee(
+emp_id int,
+emp_name varchar(50),
+manager_id int,
+department varchar(50),
+salary int
+)
 
-select * from sales;
+select 
+e.emp_name as employee,
+m.emp_name as manager,
+from employees e
+inner join
+employee m
+on e.manager_id = m.emp_id;
+
+
+
+
+select * from employee;
 select * from students order by id;
