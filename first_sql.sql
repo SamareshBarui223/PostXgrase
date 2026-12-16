@@ -325,15 +325,15 @@ on c.customer_id = o.customer_id
 
 select * from customers;
 select * from orders;
+drop table employees;
 
-
-create table employee(
+create table employees(
 emp_id int,
 emp_name varchar(50),
-manager_id int,
 department varchar(50),
 salary int
 )
+
 
 select 
 e.emp_name as employee,
@@ -344,7 +344,34 @@ employee m
 on e.manager_id = m.emp_id;
 
 
+insert into employees values
+(1, 'Amit', 'IT', 80000),
+(2, 'Rahul', 'IT', 60000),
+(3, 'Neha', 'HR', 55000),
+(4, 'Karan','HR', 50000),
+(5, 'Pooja','Sales',45000),
+(6,'Rohit','Sales', 70000);
+
+select emp_name, salary
+from employees 
+where salary > (
+select avg(salary) from employees
+)
+
+select emp_name, salary,(select avg(salary) from employees) as avg_salary
+from employees;
+
+with high_salary_expression as (
+select emp_id, emp_name, salary
+from employees
+where  salary > 60000
+)
+
+select * from high_salary_expression
+
+select emp_name, salary, row_number() over(order by salary desc ) as row_num
+from employees
 
 
-select * from employee;
+select * from employees;
 select * from students order by id;
